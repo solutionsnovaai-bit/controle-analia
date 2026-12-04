@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --color-fundo: #EFEFF2;
+  --color-tinta: #17171A;
+  --color-vermelho: #CC0F2B;
+  --color-vinho: #8E0A1E;
+  --color-rosa: #FBE3E6;
+  --color-suave: #6A6A74;
+  --color-linha: #DCDCE2;
+}
+
+body { background: var(--color-fundo); color: var(--color-tinta); }
+:focus-visible { outline: 2px solid var(--color-vermelho); outline-offset: 2px; }
+
+.carregador { background: radial-gradient(120% 90% at 50% 38%, #D8102E 0%, #C8061A 52%, #9C0516 100%); transition: opacity .7s ease, transform .7s ease, visibility .7s; }
+.carregador.saindo { opacity: 0; visibility: hidden; transform: scale(1.04); }
+.mao { animation: entrar .9s cubic-bezier(.2,.7,.2,1) both; }
+.fio { transform: scaleX(0); transform-origin: left; animation: fio 1.5s cubic-bezier(.4,0,.2,1) .2s forwards; }
+@keyframes entrar { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes fio { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .mao, .fio { animation-duration: .01s; animation-delay: 0s; } .carregador { transition-duration: .01s; } }
